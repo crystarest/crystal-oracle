@@ -18,31 +18,31 @@ const QUIZ_DOMAINS = {
     { text: "在感情裡,你目前比較需要的是?", options: [
       { label: "更多的自我疼愛與被愛", result: "rose-quartz" },
       { label: "增加個人魅力,吸引良緣", result: "strawberry-quartz" },
-      { label: "感情裡也希望帶來好運與豐盛", result: "green-aventurine" },
-      { label: "溫柔療癒過去的感情創傷", result: "peach-moonstone" },
+      { label: "感情裡也希望好運與豐盛常在", result: "green-aventurine" },
+      { label: "溫柔放下過去感情的心結", result: "peach-moonstone" },
       { label: "與對方更深層的心靈連結", result: "prehnite" } ] },
     { text: "如果你的感情狀態是一種天氣,你希望它是?", options: [
       { label: "溫暖晴朗,充滿被愛的感覺", result: "rose-quartz" },
       { label: "帶點粉紅泡泡的浪漫微風", result: "strawberry-quartz" },
       { label: "萬里無雲,幸運常伴左右", result: "green-aventurine" },
-      { label: "雨後放晴,溫柔而療癒", result: "peach-moonstone" },
+      { label: "雨後放晴,溫柔而舒心", result: "peach-moonstone" },
       { label: "平靜清澈,心有靈犀", result: "prehnite" } ] },
     { text: "在關係裡,你比較常扮演的角色是?", options: [
       { label: "渴望被寵愛、被呵護的一方", result: "rose-quartz" },
       { label: "用魅力吸引對方靠近的一方", result: "strawberry-quartz" },
-      { label: "帶來好運與正能量的一方", result: "green-aventurine" },
-      { label: "溫柔包容、給予療癒的一方", result: "peach-moonstone" },
+      { label: "散發好運與正能量的一方", result: "green-aventurine" },
+      { label: "溫柔包容、給予安慰的一方", result: "peach-moonstone" },
       { label: "憑直覺理解對方心思的一方", result: "prehnite" } ] },
     { text: "一段好的關係,對你來說最重要的是?", options: [
       { label: "溫柔與安全感", result: "rose-quartz" },
       { label: "心動與吸引力", result: "strawberry-quartz" },
       { label: "順利與好運", result: "green-aventurine" },
-      { label: "願意療癒彼此過去的傷", result: "peach-moonstone" },
+      { label: "願意陪彼此放下過去", result: "peach-moonstone" },
       { label: "心靈相通、默契十足", result: "prehnite" } ] },
     { text: "如果現在能許一個關於感情的願望?", options: [
       { label: "更愛自己,也更容易被愛", result: "rose-quartz" },
-      { label: "提升魅力,吸引對的人靠近", result: "strawberry-quartz" },
-      { label: "感情裡也順帶帶來好運", result: "green-aventurine" },
+      { label: "更有魅力,吸引對的人靠近", result: "strawberry-quartz" },
+      { label: "感情裡也多一點好運", result: "green-aventurine" },
       { label: "放下過去,迎接新的開始", result: "peach-moonstone" },
       { label: "和對方的心更靠近一些", result: "prehnite" } ] },
     { text: "想到「愛」這個字,你第一個聯想到的畫面是?", options: [
@@ -54,8 +54,8 @@ const QUIZ_DOMAINS = {
   ],
   wealth: [
     { text: "在事業與財務上,你最想要?", options: [
-      { label: "招財聚財,提升財運", result: "citrine" },
-      { label: "增強意志力,克服拖延", result: "tiger-eye" },
+      { label: "財運亨通,荷包滿滿", result: "citrine" },
+      { label: "更有意志力,克服拖延", result: "tiger-eye" },
       { label: "穩紮穩打累積財富", result: "pyrite" },
       { label: "更多創造力與行動力去執行計畫", result: "rainbow-garnet" },
       { label: "自信與領導力,獲得認可與機會", result: "gold-mica" } ] },
@@ -92,11 +92,11 @@ const QUIZ_DOMAINS = {
   ],
   calm: [
     { text: "你更需要的平靜類型是?", options: [
-      { label: "深度冥想,提升直覺與靈性覺察", result: "amethyst" },
+      { label: "深度冥想,傾聽直覺與內在", result: "amethyst" },
       { label: "溫和接地,慢慢釋放壓力", result: "smoky-quartz" },
       { label: "強力隔絕負能量,像一道結界", result: "obsidian" },
       { label: "舒緩情緒後理性溝通", result: "blue-calcite" },
-      { label: "從根本舒緩焦慮、穩定情緒", result: "lepidolite" },
+      { label: "放下胡思亂想,情緒安穩", result: "lepidolite" },
       { label: "徹底淨化,重新歸零", result: "selenite" } ] },
     { text: "最近讓你感到不平靜的原因是?", options: [
       { label: "思緒太亂,靜不下心", result: "amethyst" },
@@ -136,9 +136,9 @@ const QUIZ_DOMAINS = {
   ],
   wisdom: [
     { text: "在自我覺察上,你想要?", options: [
-      { label: "淨化思緒,回歸清晰的萬用能量", result: "clear-quartz" },
+      { label: "淨化思緒,回到清晰的自己", result: "clear-quartz" },
       { label: "蛻變轉化,強化直覺", result: "labradorite" },
-      { label: "開啟智慧,提升表達與學習力", result: "lapis-lazuli" },
+      { label: "累積智慧,更會表達與學習", result: "lapis-lazuli" },
       { label: "理清邏輯,看清事情的真相", result: "sodalite" } ] },
     { text: "你目前最想釐清的是?", options: [
       { label: "腦中紛亂的思緒", result: "clear-quartz" },
@@ -158,7 +158,7 @@ const QUIZ_DOMAINS = {
     { text: "如果能許一個關於成長的願望?", options: [
       { label: "思緒永遠清晰、不受干擾", result: "clear-quartz" },
       { label: "能更順利地蛻變與轉化", result: "labradorite" },
-      { label: "智慧與表達力大幅提升", result: "lapis-lazuli" },
+      { label: "變得更有智慧、更會表達", result: "lapis-lazuli" },
       { label: "想法更有邏輯、說服力更強", result: "sodalite" } ] },
     { text: "想到「智慧」這個字,你聯想到的畫面是?", options: [
       { label: "清澈見底的水晶", result: "clear-quartz" },
