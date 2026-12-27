@@ -122,15 +122,36 @@ function show(m, d) {
   if (b.pick) h += spiritBlock(byId(b.pick), '同色系礦寶推薦', `喜歡${b.color}色系的${m}月壽星，也可以帶一隻${byId(b.pick).name}礦寶在身邊。`);
   else if (b.alt) h += `<div class="part"><a class="stone" target="_top" href="${buy(b.q)}"><div class="dot" style="background:${b.dot}"></div></a><div><span class="tag">水晶之森推薦</span><h3>${b.alt[0]}</h3><p>喜歡${b.color}色系，可以看看官網的${b.alt[0]}。</p><a class="buy" target="_top" href="${buy(b.q)}">到官網找${b.alt[0]} →</a></div></div>`;
   if (z) { const s = byId(z.pick); h += spiritBlock(s, z.n + '的礦寶', z.why); }
-  h += `</div><div class="share"><button class="btn" onclick="share(${m},${d || 0})">分享給朋友</button></div>`;
+  h += `</div><div class="share"><button class="btn" onclick="share(${m},${d || 0},this)">分享給朋友</button></div>`;
   $('out').innerHTML = h;
   $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-function share(m, d) {
+// 分享：官網是把工具放在嵌入框裡，瀏覽器會擋掉手機的分享選單；擋掉時改在按鈕下方顯示「傳到 LINE／複製文字」
+function shareIt(title, text, btn) {
+  const all = text + ' ' + PAGE_URL;
+  const box = () => {
+    const bar = btn.parentNode, old = document.getElementById('shareBox'); if (old) old.remove();
+    const mob = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    const line = mob ? 'https://line.me/R/share?text=' + encodeURIComponent(all) : 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(text);
+    bar.insertAdjacentHTML('afterend', `<div id="shareBox" style="display:flex;gap:8px;margin-top:8px"><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${line}">傳到 LINE</a><button class="btn" type="button">複製文字和連結</button></div>`);
+    const b = document.querySelector('#shareBox button');
+    b.onclick = () => {
+      const t = document.createElement('textarea'); t.value = all; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t);
+      t.focus({ preventScroll: true }); t.select(); t.setSelectionRange(0, all.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove();
+      const done = () => { b.textContent = '已複製，貼給朋友吧'; };
+      const hand = () => { b.outerHTML = `<textarea readonly rows="3" style="flex:2;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:8px" onclick="this.select()"></textarea>`; document.querySelector('#shareBox textarea').value = all; };
+      if (ok) done(); else if (navigator.clipboard) navigator.clipboard.writeText(all).then(done, hand); else hand();
+    };
+    document.getElementById('shareBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  if (!navigator.share) return box();
+  try { navigator.share({ title, text, url: PAGE_URL }).catch(e => { if (e.name !== 'AbortError') box(); }); } catch (e) { box(); }
+}
+
+function share(m, d, btn) {
   const b = BS[m - 1], z = d ? zodiac(m, d) : null;
   const text = `我是 ${m} 月生日，誕生石是${b.stones}${z ? `，${z.n}的礦寶是${byId(z.pick).name}` : ''}！查查你的：`;
-  if (navigator.share) navigator.share({ title: '誕生石＆星座礦寶查詢｜水晶之森', text, url: PAGE_URL }).catch(() => {});
-  else { navigator.clipboard && navigator.clipboard.writeText(text + ' ' + PAGE_URL); const b=document.querySelector('.share .btn');b&&(b.textContent='已複製分享文字和連結'); }
+  shareIt('誕生石＆星座礦寶查詢｜水晶之森', text, btn);
 }
 $('go').onclick = () => show(+$('m').value, +$('d').value);
 $('g12').innerHTML = BS.map(b => `<button onclick="show(${b.m},0)"><b>${b.m}月</b>${b.stones.split('、')[0]}</button>`).join('');

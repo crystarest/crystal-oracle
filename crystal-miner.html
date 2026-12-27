@@ -339,12 +339,33 @@ function finish() {
   sheet(`${ok ? `<div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div><h2 class="serif">第 ${level} 關過關！</h2>` : '<h2 class="serif">時間到，差一點點！</h2>'}<p>分數 <b>${score}</b>／目標 ${goal}</p>
   ${uniq.length ? `<p>這次挖到 ${uniq.length} 種礦石</p><div class="haul">${uniq.map(o => `<img src="${o.img}" alt="${o.name}">`).join('')}</div>` : ''}
   ${star ? `<div class="card"><a class="stone" target="_top" href="${buy(star)}"><img src="${star.img}" alt="${star.name}"></a><p><b>${star.name}</b><br>${star.origin}</p><a class="buy" target="_top" href="${buy(star)}">到官網找${star.name} →</a></div>` : ''}
-  <div class="bar">${ok ? `<button class="btn" id="bShare" onclick="share()">分享成績</button><button class="btn pri" onclick="play(${level + 1})">下一關</button>` : `<button class="btn" onclick="showDex()">看看圖鑑</button><button class="btn pri" onclick="play(${level})">再挖一次</button>`}</div>`);
+  <div class="bar">${ok ? `<button class="btn" id="bShare" onclick="share(this)">分享成績</button><button class="btn pri" onclick="play(${level + 1})">下一關</button>` : `<button class="btn" onclick="showDex()">看看圖鑑</button><button class="btn pri" onclick="play(${level})">再挖一次</button>`}</div>`);
 }
-function share() {
+// 分享：官網是把工具放在嵌入框裡，瀏覽器會擋掉手機的分享選單；擋掉時改在按鈕下方顯示「傳到 LINE／複製文字」
+function shareIt(title, text, btn) {
+  const all = text + ' ' + PAGE_URL;
+  const box = () => {
+    const bar = btn.parentNode, old = document.getElementById('shareBox'); if (old) old.remove();
+    const mob = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    const line = mob ? 'https://line.me/R/share?text=' + encodeURIComponent(all) : 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(text);
+    bar.insertAdjacentHTML('afterend', `<div id="shareBox" style="display:flex;gap:8px;margin-top:8px"><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${line}">傳到 LINE</a><button class="btn" type="button">複製文字和連結</button></div>`);
+    const b = document.querySelector('#shareBox button');
+    b.onclick = () => {
+      const t = document.createElement('textarea'); t.value = all; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t);
+      t.focus({ preventScroll: true }); t.select(); t.setSelectionRange(0, all.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove();
+      const done = () => { b.textContent = '已複製，貼給朋友吧'; };
+      const hand = () => { b.outerHTML = `<textarea readonly rows="3" style="flex:2;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:8px" onclick="this.select()"></textarea>`; document.querySelector('#shareBox textarea').value = all; };
+      if (ok) done(); else if (navigator.clipboard) navigator.clipboard.writeText(all).then(done, hand); else hand();
+    };
+    document.getElementById('shareBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  if (!navigator.share) return box();
+  try { navigator.share({ title, text, url: PAGE_URL }).catch(e => { if (e.name !== 'AbortError') box(); }); } catch (e) { box(); }
+}
+
+function share(btn) {
   const text = `我在「水晶挖礦」過了第 ${level} 關，挖到 ${score} 分的礦石！你也來挖挖看：`;
-  if (navigator.share) navigator.share({ title: '水晶挖礦｜水晶之森', text, url: PAGE_URL }).catch(() => {});
-  else { navigator.clipboard && navigator.clipboard.writeText(text + ' ' + PAGE_URL); $('bShare').textContent = '已複製'; }
+  shareIt('水晶挖礦｜水晶之森', text, btn);
 }
 const back = () => run ? '<button class="btn pri" onclick="closeSheet()">繼續挖礦</button>' : '<button class="btn pri" onclick="play(best)">開始挖礦</button>';
 function showDex() {
