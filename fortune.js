@@ -64,6 +64,7 @@ function renderResult() {
     </div>
     <p class="cta-note">點擊礦石可以到官網看看目前有的「${crystal.name}」相關寶貝喔</p>
   `;
+  if (window.addShare) addShare(resultEl, { file: '今日水晶占卜', title: '水晶占卜', head: '今日關鍵字', big: fortune.keyword, note: fortune.message, items: [{ img: crystal.id + '.png', name: `幸運礦石・${crystal.name}` }, { color: LUCKY_COLOR_HEX[fortune.luckyColor] || '#e8ded0', name: `幸運色・${fortune.luckyColor}` }], max: 320, call: '看看你的今日運勢！' }, `我今天的水晶占卜關鍵字是「${fortune.keyword}」！看看你的：`);
   resultEl.style.display = "block";
 }
 

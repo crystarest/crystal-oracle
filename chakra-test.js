@@ -94,6 +94,7 @@ function showResult() {
     </div>
     <p class="cta-note">點擊礦石可以到官網看看目前有的相關寶貝喔</p>
   `;
+  if (window.addShare) addShare(resultEl, { file: '我的脈輪測試', title: '脈輪測試', head: '我最需要關注的脈輪', big: `${chakraInfo.name}・${chakraInfo.sub}`, note: '對應的礦石', items: recoCrystals.slice(0, 3).map(c => ({ img: c.id + '.png', name: c.name })), max: 260, call: '換你來測測看！' }, `我的脈輪測試結果是「${chakraInfo.name}・${chakraInfo.sub}」！換你來測測看：`);
   resultEl.style.display = "block";
   document.getElementById("retry-btn").style.display = "block";
 }

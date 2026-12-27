@@ -21,6 +21,7 @@ function renderCrystal(crystal) {
     <p class="result-desc">${crystal.desc}</p>
     <p class="cta-note">點擊礦石可以到官網看看目前有的「${crystal.name}」相關寶貝喔</p>
   `;
+  if (window.addShare) addShare(el, { file: '我抽到的礦石', title: '隨機礦石抽籤', head: '此刻最適合我的礦石', big: crystal.name, note: `對應 ${chakra.name}・${chakra.sub}`, items: [{ img: crystal.id + '.png', name: '' }], max: 460, call: '換你來抽一顆！' }, `我抽到的礦石是「${crystal.name}」！換你來抽一顆：`);
   el.style.display = "block";
 }
 

@@ -242,6 +242,7 @@ function showMatchResult() {
       </div>
     ` : ""}
   `;
+  if (window.addShare) addShare(el, { file: '我的專屬礦石', title: '礦石配對遊戲', head: '我的專屬礦石是', big: crystal.name, note: `對應 ${chakra.name}・${chakra.sub}`, items: [{ img: crystal.id + '.png', name: '' }], max: 460, call: '找到最懂你的礦石！' }, `我的專屬礦石是「${crystal.name}」！換你來配對看看：`);
   el.style.display = "block";
   document.getElementById("retry-btn").style.display = "block";
 }
